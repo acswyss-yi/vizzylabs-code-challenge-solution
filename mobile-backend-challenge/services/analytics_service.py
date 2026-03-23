@@ -17,5 +17,25 @@ class AnalyticsService:
 
         Not yet implemented - needed for mobile analytics feature.
         """
-        # TODO: Implement this when analytics feature is prioritized
-        return []
+        videos = (
+            self.db.query(Video)
+            .filter(Video.creator_id == creator_id)
+            .order_by(Video.view_count.desc())
+            .limit(limit)
+            .all()
+        )
+        return [
+            {
+                "id": v.id,
+                "title": v.title,
+                "view_count": v.view_count,
+                "like_count": v.like_count,
+                "comment_count": v.comment_count,
+                "engagement_rate": round(
+                    (v.like_count + v.comment_count) / v.view_count
+                    if v.view_count > 0 else 0.0,
+                    4,
+                ),
+            }
+            for v in videos
+        ]

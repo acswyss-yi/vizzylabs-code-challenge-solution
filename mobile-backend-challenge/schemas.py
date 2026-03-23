@@ -20,11 +20,25 @@ class CreatorResponse(BaseModel):
 # Note: These are placeholder schemas that could be implemented
 # if different response shapes are needed for different use cases
 
-class CreatorFeedResponse(BaseModel):
-    """Could be used for optimized feed responses"""
-    pass
+class CreatorFeedItem(BaseModel):
+    """Lightweight feed response — only fields shown in mobile list view."""
+    id: int
+    username: str
+    display_name: str
+    follower_count: int
+
+    class Config:
+        from_attributes = True
 
 
 class VideoAnalyticsResponse(BaseModel):
-    """Could be used for video analytics endpoint"""
-    pass
+    """Top video analytics for a creator."""
+    id: int
+    title: str
+    view_count: int
+    like_count: int
+    comment_count: int
+    engagement_rate: float
+
+    class Config:
+        from_attributes = True

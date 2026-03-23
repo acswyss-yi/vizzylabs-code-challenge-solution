@@ -18,6 +18,7 @@ class CreatorService:
         offset = (page - 1) * page_size
 
         # Get creators who have videos, ordered by followers
+        # group_by deduplicates rows caused by one-to-many join with videos (works on SQLite & Postgres)
         creators = (
             self.db.query(Creator)
             .join(Video, Creator.id == Video.creator_id)
